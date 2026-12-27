@@ -1,0 +1,8 @@
+# Bundled/local tooling and build output: never submit these
+.tools/
+node_modules/
+dist/
+target/
+out-tsc/
+.angular/
+*.log

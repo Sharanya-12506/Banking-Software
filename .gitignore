@@ -1,0 +1,31 @@
+node_modules/
+target/
+dist/
+.angular/
+logs/
+*.log
+local-config/
+**/local-config/
+.idea/
+.vscode/
+
+# Azure deployment secrets and database dumps
+deploy/.env
+deploy/mysql-init/
+backups/
+
+# Sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# macOS
+.DS_Store
+
+# Database exports
+mysql-export/
+product_db_dev_schema_and_devdata.sql

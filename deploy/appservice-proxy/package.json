@@ -1,0 +1,9 @@
+{
+  "name": "manivault-appservice-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Forwards the ManiVault App Service address to the VM that runs the app",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

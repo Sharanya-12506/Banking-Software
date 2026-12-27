@@ -1,0 +1,59 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" aria-label="ManiVault home">
+    <svg class="mark" viewBox="40 22 382 424" aria-hidden="true">
+      <polygon points="50,165 106,215 106,375 50,320" fill="#34428a"/>
+      <polygon points="50,82 222,240 336,135 336,205 222,318 50,165" fill="#3692cf"/>
+      <polygon points="125,265 222,360 334,258 334,330 222,437 125,320" fill="#6688be"/>
+      <polygon points="412,32 412,290 357,320 357,112 315,112" fill="#c0d5e4"/>
+    </svg>
+    <span class="wordmark" translate="no"><b>MANI</b>VAULT</span>
+  </a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/rates" routerLinkActive="active">FD rates</a>
+    <a routerLink="/calculator" routerLinkActive="active">FD calculator</a>
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/products" routerLinkActive="active">Bank products</a>
+      @if (auth.role() === 'CUSTOMER') {
+        <a routerLink="/profile" routerLinkActive="active">My profile</a>
+        <a routerLink="/accounts" routerLinkActive="active">My accounts</a>
+      }
+      <a routerLink="/fd" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Fixed deposits</a>
+      <a routerLink="/reports" routerLinkActive="active">Reports</a>
+      @if (auth.role() === 'BANK_OFFICER' || auth.role() === 'ADMIN') {
+        <a routerLink="/fd/new" routerLinkActive="active">New FD</a>
+        <a routerLink="/fd/operations" routerLinkActive="active">FD operations</a>
+        <a routerLink="/staff/customers" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Customers</a>
+        <a routerLink="/staff/customers/new" routerLinkActive="active">New customer</a>
+        <a routerLink="/staff/approvals" routerLinkActive="active">Approvals</a>
+      }
+      @if (auth.role() === 'ADMIN') {
+        <a routerLink="/admin/users" routerLinkActive="active">Staff users</a>
+        <a routerLink="/admin/classifications" routerLinkActive="active">Classifications</a>
+      }
+    }
+  </nav>
+  <div class="who">
+    <span class="biz-clock" title="Business date and time (FD business clock), followed by every ManiVault service">{{ businessNow() }}</span>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <button type="button" title="Match system" aria-label="Match system theme" [attr.aria-pressed]="theme.mode() === 'system'" (click)="theme.set('system')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </button>
+      <button type="button" title="Light" aria-label="Light theme" [attr.aria-pressed]="theme.mode() === 'light'" (click)="theme.set('light')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" title="Dark" aria-label="Dark theme" [attr.aria-pressed]="theme.mode() === 'dark'" (click)="theme.set('dark')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+      </button>
+    </div>
+    @if (auth.isLoggedIn()) {
+      <span class="chip role">{{ auth.role() }}</span>
+      <span>{{ auth.username() }}</span>
+      <button class="btn ghost small" (click)="auth.logout()">Sign out</button>
+    } @else {
+      <a class="btn ghost small" routerLink="/login">Sign in</a>
+      <a class="btn small" routerLink="/register">Register</a>
+    }
+  </div>
+</header>
+<main class="page"><router-outlet /></main>
